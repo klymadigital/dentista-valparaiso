@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Eduardo González — Dentista Valparaíso</title>
+<meta name="description" content="Clínica dental del Dr. Eduardo González en Valparaíso. Blanqueamiento, implantes, cirugías dentales y urgencias 24 horas. Blanco 1215, of. 608.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-50:#EFF6FF;--blue-100:#DBEAFE;--blue-200:#BFDBFE;
+  --blue-400:#60A5FA;--blue-500:#3B82F6;--blue-600:#2563EB;
+  --blue-700:#1D4ED8;--navy:#0F2D5B;--navy-dark:#091E3E;
+  --white:#FFFFFF;--gray-50:#F8FAFC;--gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;--gray-300:#CBD5E1;--gray-400:#94A3B8;
+  --gray-500:#64748B;--gray-600:#475569;--gray-700:#334155;
+  --gray-800:#1E293B;--gray-900:#0F172A;
+  --radius:16px;--radius-lg:24px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 20px rgba(0,0,0,.08);
+  --shadow-md:0 8px 32px rgba(0,0,0,.10);
+  --shadow-lg:0 16px 48px rgba(0,0,0,.14);
+  --shadow-blue:0 8px 32px rgba(37,99,235,.25);
+  --ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(0,0,.2,1)
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;color:var(--gray-800);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--gray-100)}::-webkit-scrollbar-thumb{background:var(--blue-400);border-radius:3px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s var(--ease);padding:24px 0}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.06);padding:14px 0}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:var(--blue-600);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo-icon svg{width:20px;height:20px;fill:white}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1.2}
+.nav-brand-name{font-size:.95rem;font-weight:700;color:white;letter-spacing:-.01em;transition:color .3s}
+.nav-brand-subtitle{font-size:.7rem;color:rgba(255,255,255,.55);font-weight:400;transition:color .3s}
+.nav.scrolled .nav-brand-name{color:var(--gray-900)}
+.nav.scrolled .nav-brand-subtitle{color:var(--gray-400)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.875rem;font-weight:500;color:rgba(255,255,255,.85);transition:color .2s}
+.nav.scrolled .nav-links a{color:var(--gray-600)}
+.nav-links a:hover{color:var(--blue-400)!important}
+.nav-cta{background:var(--blue-600);color:white!important;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.85rem;transition:all .2s var(--ease)!important;box-shadow:var(--shadow-blue)}
+.nav-cta:hover{background:var(--blue-700)!important;transform:translateY(-1px);box-shadow:0 12px 40px rgba(37,99,235,.35)!important}
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:10px;color:white}
+.nav.scrolled .nav-hamburger{color:var(--gray-800)}
+.nav-hamburger svg{width:24px;height:24px}
+.nav-mobile{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:16px;flex-direction:column;gap:4px}
+.nav-mobile.open{display:flex}
+.nav-mobile a{text-decoration:none;color:var(--gray-700);font-size:.95rem;font-weight:500;padding:12px 16px;border-radius:10px;transition:all .2s}
+.nav-mobile a:hover{background:var(--blue-50);color:var(--blue-600)}
+.nav-mobile .nav-cta-mobile{background:var(--blue-600);color:white!important;text-align:center;margin-top:8px}
+@media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:block}}
+
+/* HERO CAROUSEL */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden}
+.carousel-slides{position:absolute;inset:0;width:100%;height:100%}
+.carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease);background:center/cover no-repeat}
+.carousel-slide.active{opacity:1}
+.carousel-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(9,30,62,.82) 0%,rgba(14,56,120,.7) 40%,rgba(21,101,192,.55) 100%)}
+/* Fallback gradient if image fails */
+.carousel-slide-1{background-image:url('assets/carousel-1.jpg'),linear-gradient(150deg,#091E3E 0%,#0E3878 50%,#1565C0 100%)}
+.carousel-slide-2{background-image:url('assets/carousel-2.jpg'),linear-gradient(150deg,#091E3E 0%,#0E3878 50%,#1565C0 100%)}
+.carousel-slide-3{background-image:url('assets/carousel-3.jpg'),linear-gradient(150deg,#091E3E 0%,#0E3878 50%,#1565C0 100%)}
+.carousel-slide-4{background-image:url('assets/carousel-4.jpg'),linear-gradient(150deg,#091E3E 0%,#0E3878 50%,#1565C0 100%)}
+/* Decorative elements */
+.hero-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.hero-decor-c1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(99,179,237,.12) 0%,transparent 70%);top:-200px;right:-150px}
+.hero-decor-c2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 70%);bottom:-100px;left:-100px}
+/* Content */
+.hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:6px 16px;margin-bottom:36px;backdrop-filter:blur(8px)}
+.hero-badge-dot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.hero-badge span{font-size:.73rem;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.08em;text-transform:uppercase}
+.hero-title{max-width:860px}
+.hero-line-1{display:block;font-size:clamp(3.5rem,9vw,8rem);font-weight:300;color:rgba(255,255,255,.4);line-height:.9;letter-spacing:-.03em}
+.hero-line-2{display:block;font-size:clamp(3.5rem,9vw,8rem);font-weight:800;color:#fff;line-height:.9;letter-spacing:-.03em;margin-top:-.08em}
+.hero-sub{margin-top:32px;font-size:clamp(1rem,2vw,1.15rem);color:rgba(255,255,255,.6);font-weight:400;max-width:520px;line-height:1.65}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.btn-ghost{padding:13px 28px;border-radius:50px;font-size:.9rem;font-weight:600;background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.25);cursor:pointer;text-decoration:none;transition:all .25s var(--ease);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.btn-solid{padding:13px 28px;border-radius:50px;font-size:.9rem;font-weight:600;background:white;color:var(--blue-700);border:none;cursor:pointer;text-decoration:none;transition:all .25s var(--ease);box-shadow:0 4px 20px rgba(0,0,0,.15);display:inline-block}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+/* Carousel arrows */
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white}
+.carousel-arrow:hover{background:rgba(255,255,255,.25);transform:translateY(-50%) scale(1.05)}
+.carousel-arrow svg{width:20px;height:20px;stroke:white;fill:none;stroke-width:2}
+.carousel-prev{left:24px}
+.carousel-next{right:24px}
+/* Carousel dots */
+.carousel-dots{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+.carousel-dot{position:relative;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;transition:all .3s;padding:0}
+.carousel-dot::after{content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.carousel-dot.active{background:white;width:24px;border-radius:4px}
+/* Scroll arrow */
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.4);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.scroll-arrow{width:22px;height:22px;border-right:2px solid rgba(255,255,255,.3);border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg);animation:bounce 2s infinite;margin-top:4px}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0);opacity:.4}50%{transform:rotate(45deg) translateY(5px);opacity:.8}}
+
+/* STATS */
+.stats-strip{background:white;border-bottom:1px solid var(--gray-100)}
+.stats-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat-item{padding:40px 32px;text-align:center;border-right:1px solid var(--gray-100)}
+.stat-item:last-child{border-right:none}
+.stat-number{font-size:2.5rem;font-weight:800;color:var(--blue-700);letter-spacing:-.03em;line-height:1;display:block}
+.stat-suffix{font-size:1.5rem;font-weight:700}
+.stat-label{display:block;font-size:.875rem;color:var(--gray-500);margin-top:6px;font-weight:400}
+
+/* SHARED */
+.section{padding:96px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-600);margin-bottom:16px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--blue-400);border-radius:1px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;color:var(--gray-900);line-height:1.15}
+.section-title span{color:var(--blue-600)}
+.section-body{font-size:1.05rem;color:var(--gray-500);line-height:1.7;max-width:560px}
+
+/* SERVICES */
+.services{background:var(--gray-50);border-top:1px solid var(--gray-100)}
+.services-header{text-align:center;margin-bottom:64px}
+.services-header .section-label{justify-content:center}
+.services-header .section-body{margin:12px auto 0;text-align:center}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:white;border:1px solid var(--gray-100);border-radius:var(--radius);overflow:hidden;transition:all .3s var(--ease);position:relative}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-500),var(--blue-400));transform:scaleX(0);transition:transform .3s var(--ease);transform-origin:left}
+.service-card:hover{border-color:var(--blue-200);box-shadow:var(--shadow-md);transform:translateY(-5px)}
+.service-card:hover::after{transform:scaleX(1)}
+/* Image area */
+.service-img-wrap{width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--blue-50),var(--blue-100));position:relative}
+.service-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.service-card:hover .service-img-wrap img{transform:scale(1.05)}
+.service-img-placeholder{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--blue-300);font-size:.7rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;flex-direction:column;gap:8px}
+.service-img-placeholder svg{width:36px;height:36px;fill:currentColor;opacity:.5}
+.service-body{padding:24px 24px 28px}
+.service-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--blue-600),var(--blue-500));border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 4px 16px rgba(37,99,235,.25)}
+.service-icon svg{width:24px;height:24px;fill:white}
+.service-name{font-size:1.05rem;font-weight:700;color:var(--gray-900);margin-bottom:8px;letter-spacing:-.01em}
+.service-desc{font-size:.875rem;color:var(--gray-500);line-height:1.6}
+.service-badge{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;color:#16A34A;background:#DCFCE7;padding:3px 8px;border-radius:4px;margin-top:12px;text-transform:uppercase;letter-spacing:.05em}
+.badge-dot{width:5px;height:5px;background:#16A34A;border-radius:50%;display:inline-block}
+
+/* REVIEWS */
+.reviews{background:white;border-top:1px solid var(--gray-100)}
+.reviews-header{text-align:center;margin-bottom:12px}
+.reviews-header .section-label{justify-content:center}
+.g-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:56px;flex-wrap:wrap}
+.g-badge{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--gray-200);border-radius:50px;padding:10px 20px;box-shadow:var(--shadow-sm)}
+.g-logo{font-size:1rem;font-weight:700}
+.g-logo .b{color:#4285F4}.g-logo .r{color:#EA4335}.g-logo .y{color:#FBBC04}.g-logo .g{color:#34A853}
+.g-score{font-size:1.4rem;font-weight:800;color:var(--gray-900)}
+.g-stars{color:#FBBC04;font-size:1rem}
+.g-count{font-size:.78rem;color:var(--gray-400)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{background:var(--gray-50);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);transition:all .3s var(--ease)}
+.review-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:var(--blue-100);background:white}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.review-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:white;flex-shrink:0}
+.review-info strong{display:block;font-size:.9rem;font-weight:600;color:var(--gray-900)}
+.review-info span{font-size:.73rem;color:var(--gray-400)}
+.review-stars{color:#FBBC04;font-size:.85rem;margin-bottom:12px}
+.review-text{font-size:.875rem;color:var(--gray-600);line-height:1.6}
+.review-source{display:flex;align-items:center;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--gray-100)}
+.review-g{width:18px;height:18px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15);font-size:.6rem;font-weight:700;color:#4285F4}
+.review-source span{font-size:.7rem;color:var(--gray-400)}
+
+/* CONTACT FORM */
+.contact-form-section{background:var(--gray-50);border-top:1px solid var(--gray-100)}
+.form-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.form-info .section-title{margin-bottom:20px}
+.form-info .section-body{margin-bottom:36px}
+.contact-quick{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.cq-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:white;border-radius:12px;border:1px solid var(--gray-100);transition:border-color .2s}
+.cq-item:hover{border-color:var(--blue-200)}
+.cq-icon{width:40px;height:40px;background:var(--blue-50);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cq-icon svg{width:18px;height:18px;fill:var(--blue-600)}
+.cq-text strong{display:block;font-size:.72rem;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.cq-text a,.cq-text p{font-size:.9rem;color:var(--gray-800);text-decoration:none;font-weight:500}
+.cq-text a:hover{color:var(--blue-600)}
+/* Form */
+.form-card{background:white;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);border:1px solid var(--gray-100)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--gray-600);margin-bottom:6px;letter-spacing:.01em}
+.form-group input,
+.form-group select,
+.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:.9rem;color:var(--gray-800);font-family:'Inter',sans-serif;transition:border-color .2s,box-shadow .2s;background:white;outline:none;-webkit-appearance:none}
+.form-group select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--blue-400);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.form-group textarea{resize:vertical;min-height:120px;line-height:1.5}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:var(--gray-400)}
+.btn-form-submit{width:100%;padding:15px 28px;background:var(--blue-600);color:white;border:none;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s var(--ease);box-shadow:var(--shadow-blue);font-family:'Inter',sans-serif;letter-spacing:-.01em;margin-top:8px}
+.btn-form-submit:hover{background:var(--blue-700);transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,99,235,.35)}
+.form-notice{margin-top:12px;font-size:.75rem;color:var(--gray-400);text-align:center;line-height:1.5}
+.form-success{display:none;text-align:center;padding:32px;border-radius:var(--radius);background:linear-gradient(135deg,#DCFCE7,#F0FFF4);border:1px solid #BBF7D0}
+.form-success.show{display:block}
+.form-success svg{width:48px;height:48px;fill:#16A34A;margin-bottom:12px}
+.form-success p{font-size:.95rem;color:#166534;font-weight:500}
+
+/* MAP */
+.map-section{background:var(--gray-900);padding:0}
+.map-header{padding:40px 24px 0;text-align:center}
+.map-header-inner{max-width:1200px;margin:0 auto;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+.map-header h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:white;letter-spacing:-.02em;margin-bottom:8px}
+.map-header p{font-size:.9rem;color:rgba(255,255,255,.45);font-weight:400}
+.map-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.map-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:7px 16px;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500}
+.map-pill svg{width:14px;height:14px;fill:var(--blue-400);flex-shrink:0}
+.map-frame{width:100%;height:480px;display:block;border:none;margin-top:32px}
+.map-cta-bar{background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.06);padding:24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:white;text-decoration:none;padding:12px 24px;border-radius:50px;font-size:.875rem;font-weight:600;transition:all .25s var(--ease);box-shadow:0 4px 20px rgba(37,211,102,.3)}
+.btn-wa:hover{background:#1BA452;transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,.4)}
+.btn-wa svg{width:18px;height:18px;fill:white;flex-shrink:0}
+.btn-call-map{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.08);color:white;text-decoration:none;padding:12px 24px;border-radius:50px;font-size:.875rem;font-weight:600;border:1px solid rgba(255,255,255,.15);transition:all .25s var(--ease)}
+.btn-call-map:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.btn-call-map svg{width:16px;height:16px;fill:rgba(255,255,255,.7)}
+
+/* FOOTER */
+.footer{background:var(--gray-900);color:white;padding:40px 24px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand-name{font-size:.95rem;font-weight:600;color:white;display:block}
+.footer-brand-sub{font-size:.72rem;color:rgba(255,255,255,.35);display:block}
+.footer-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.footer-links a{text-decoration:none;font-size:.85rem;color:rgba(255,255,255,.45);transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.9)}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.25)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal-right.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}
+
+/* EMERGENCY BADGE */
+.emergency-badge{display:flex;align-items:flex-start;gap:12px;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:16px 20px;margin-bottom:28px}
+.emergency-badge svg{width:20px;height:20px;fill:#EF4444;flex-shrink:0;margin-top:2px}
+.emergency-badge p{font-size:.875rem;color:#991B1B;font-weight:500;line-height:1.5}
+.emergency-badge p strong{font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .form-grid{grid-template-columns:1fr;gap:48px}
+  .reviews-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .section{padding:72px 20px}
+  .stats-inner{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--gray-100);padding:28px 24px}
+  .stat-item:last-child{border-bottom:none}
+  .services-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .hero-buttons{flex-direction:column;align-items:center}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .form-row{grid-template-columns:1fr}
+  .carousel-arrow{display:none}
+  .map-cta-bar{flex-direction:column}
+  .form-group input,
+  .form-group select,
+  .form-group textarea{font-size:16px}
+  .map-frame{height:320px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-brand">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2.8 0-4.5 1.3-4.5 3.8 0 .9.2 1.7.7 2.4C6.8 8.6 6 9.7 6 11c0 1.7 1.4 3 3.1 3h.2l.3 1.4c-.4.3-.8.8-.8 1.4 0 .9.8 1.6 1.7 1.6.4 0 .8-.2 1-.4.3.9 1.1 1.5 2.1 1.5 1.2 0 2.1-.9 2.1-2.1 0-.6-.2-1.1-.6-1.5l.3-1.4h.2c1.7 0 3.1-1.3 3.1-3 0-1.4-.8-2.5-2-3 .4-.7.7-1.5.7-2.4C17.4 3.3 15.7 2 12.8 2H12z"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Dr. Eduardo González</span>
+        <span class="nav-brand-subtitle">Dentista Valparaíso</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#mapa">Ubicación</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=56993254088" class="nav-cta" target="_blank" rel="noopener">Agendar cita</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+      <svg id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="#servicios">Servicios</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#mapa">Ubicación</a>
+    <a href="https://api.whatsapp.com/send?phone=56993254088" class="nav-cta-mobile" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO CAROUSEL -->
+<section class="hero" id="inicio">
+  <div class="carousel-slides" id="carouselSlides">
+    <div class="carousel-slide carousel-slide-1 active"></div>
+    <div class="carousel-slide carousel-slide-2"></div>
+    <div class="carousel-slide carousel-slide-3"></div>
+    <div class="carousel-slide carousel-slide-4"></div>
+  </div>
+  <div class="hero-decor">
+    <div class="hero-decor-c1"></div>
+    <div class="hero-decor-c2"></div>
+    <svg style="position:absolute;top:20%;left:5%;opacity:.1" width="180" height="180" viewBox="0 0 180 180">
+      <defs><pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="white"/></pattern></defs>
+      <rect width="180" height="180" fill="url(#dots)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>Clínica Dental · Valparaíso · Urgencias 24 h</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-line-1">Sonríe</span>
+      <span class="hero-line-2">con confianza.</span>
+    </h1>
+    <p class="hero-sub">El Dr. Eduardo González cuida tu salud dental con precisión y calidez. Blanqueamientos, implantes, cirugías y urgencias en Valparaíso.</p>
+    <div class="hero-buttons">
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+      <a href="https://api.whatsapp.com/send?phone=56993254088&text=Hola%20Dr.%20González%2C%20quiero%20agendar%20una%20cita" class="btn-solid" target="_blank" rel="noopener">Agendar ahora</a>
+    </div>
+  </div>
+  <!-- Arrows -->
+  <button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="carousel-arrow carousel-next" id="carouselNext" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <!-- Dots -->
+  <div class="carousel-dots" id="carouselDots">
+    <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+    <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+    <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+    <button class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+  </div>
+  <div class="hero-scroll">
+    <span>Desliza</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-number"><span class="count" data-target="15">0</span><span class="stat-suffix">+</span></span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <span class="stat-number"><span class="count" data-target="3000">0</span><span class="stat-suffix">+</span></span>
+      <span class="stat-label">Pacientes atendidos</span>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <span class="stat-number"><span class="count" data-target="24">0</span><span class="stat-suffix">h</span></span>
+      <span class="stat-label">Urgencias disponibles</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services" id="servicios">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div class="section-label">Especialidades</div>
+      <h2 class="section-title">Nuestros <span>servicios</span></h2>
+      <p class="section-body">Tratamientos odontológicos de alta calidad para cuidar y mejorar tu sonrisa.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal delay-1">
+        <div class="service-img-wrap">
+          <img src="assets/svc-blanqueamiento.jpg" alt="Blanqueamiento dental" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 4 4.5 4 7.5c0 1.5.5 2.8 1.4 3.8C3.6 12.2 3 13.5 3 15c0 2.8 2.2 5 5 5 .3 0 .6 0 .9-.1l.4 1.6c-.5.4-.8 1-.8 1.7 0 1.1.9 2 2 2 .6 0 1.1-.2 1.5-.6.4 1 1.3 1.6 2.4 1.6 1.4 0 2.5-1.1 2.5-2.5 0-.7-.3-1.3-.8-1.8l.4-1.5c.3 0 .6.1.9.1 2.8 0 5-2.2 5-5 0-1.5-.6-2.8-1.6-3.8.9-1 1.4-2.3 1.4-3.7C21 4.5 18.5 2 12.5 2H12z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 4 4.5 4 7.5c0 1.5.5 2.8 1.4 3.8C3.6 12.2 3 13.5 3 15c0 2.8 2.2 5 5 5 .3 0 .6 0 .9-.1l.4 1.6c-.5.4-.8 1-.8 1.7 0 1.1.9 2 2 2 .6 0 1.1-.2 1.5-.6.4 1 1.3 1.6 2.4 1.6 1.4 0 2.5-1.1 2.5-2.5 0-.7-.3-1.3-.8-1.8l.4-1.5c.3 0 .6.1.9.1 2.8 0 5-2.2 5-5 0-1.5-.6-2.8-1.6-3.8.9-1 1.4-2.3 1.4-3.7C21 4.5 18.5 2 12.5 2H12z"/></svg>
+          </div>
+          <div class="service-name">Blanqueamiento Dental</div>
+          <p class="service-desc">Devuelve el brillo y blancura natural a tu sonrisa con tratamientos profesionales seguros y efectivos realizados en consulta.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-img-wrap">
+          <img src="assets/svc-cirugias.png" alt="Cirugías dentales" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M17.5 2c-.3 0-.5.1-.7.3l-1.8 1.8c-2.2-1.1-4.8-.8-6.8.8S5.6 9.3 6.5 11.7L2.3 15.9c-.4.4-.4 1 0 1.4l4.4 4.4c.4.4 1 .4 1.4 0l4.2-4.2c2.4.9 5 .3 6.8-1.6s2-4.5.9-6.8l1.8-1.8c.4-.4.4-1 0-1.4L18.2 2.3C18 2.1 17.8 2 17.5 2zM12 15c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.5 2c-.3 0-.5.1-.7.3l-1.8 1.8c-2.2-1.1-4.8-.8-6.8.8S5.6 9.3 6.5 11.7L2.3 15.9c-.4.4-.4 1 0 1.4l4.4 4.4c.4.4 1 .4 1.4 0l4.2-4.2c2.4.9 5 .3 6.8-1.6s2-4.5.9-6.8l1.8-1.8c.4-.4.4-1 0-1.4L18.2 2.3C18 2.1 17.8 2 17.5 2zM12 15c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>
+          </div>
+          <div class="service-name">Cirugías Dentales</div>
+          <p class="service-desc">Procedimientos quirúrgicos de precisión realizados con los más altos estándares de seguridad y confort para el paciente.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-img-wrap">
+          <img src="assets/svc-urgencias.png" alt="Urgencias dentales 24h" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 15H11v-6h1.5v6zm0-8H11V7h1.5v2z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 15H11v-6h1.5v6zm0-8H11V7h1.5v2z"/></svg>
+          </div>
+          <div class="service-name">Urgencias Dentales</div>
+          <p class="service-desc">Atención inmediata disponible las 24 horas del día para aliviar el dolor y tratar cualquier emergencia dental urgente.</p>
+          <div class="service-badge"><span class="badge-dot"></span> Disponible 24 h</div>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="service-img-wrap">
+          <img src="assets/svc-implantologia.png" alt="Implantología" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-5 8.99L12 15l5-2.73V15l-5 2.73L7 15v-3.01z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-5 8.99L12 15l5-2.73V15l-5 2.73L7 15v-3.01z"/></svg>
+          </div>
+          <div class="service-name">Implantología</div>
+          <p class="service-desc">Especialización en implantología avanzada para reemplazar dientes perdidos con soluciones permanentes y de alta durabilidad.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-img-wrap">
+          <img src="assets/svc-implantes.png" alt="Implantes dentales" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm0-10c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm0-10c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z"/></svg>
+          </div>
+          <div class="service-name">Implantes Dentales</div>
+          <p class="service-desc">Implantes de titanio de alta calidad que se integran con el hueso para recuperar tu sonrisa de forma natural y duradera.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-img-wrap">
+          <img src="assets/svc-protesis.png" alt="Prótesis dentales" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="service-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-2.2c.1-.4.2-.8.2-1.3C18 2.1 15.9 0 13.3 0c-1.5 0-2.9.7-3.9 1.8L8 3.2 6.7 1.8C5.7.7 4.2 0 2.7 0 .1 0-2 2.1-2 4.7c0 .4.1.9.2 1.3H-4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h24c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-2.2c.1-.4.2-.8.2-1.3C18 2.1 15.9 0 13.3 0c-1.5 0-2.9.7-3.9 1.8L8 3.2 6.7 1.8C5.7.7 4.2 0 2.7 0 .1 0-2 2.1-2 4.7c0 .4.1.9.2 1.3H-4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h24c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div class="service-name">Prótesis Dentales</div>
+          <p class="service-desc">Diseño y elaboración de prótesis personalizadas que restauran la función masticatoria y la estética de tu sonrisa completa.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews" id="resenas">
+  <div class="section-inner">
+    <div class="reviews-header reveal">
+      <div class="section-label">Lo que dicen nuestros pacientes</div>
+      <h2 class="section-title">Reseñas <span>de Google</span></h2>
+    </div>
+    <div class="g-bar reveal">
+      <div class="g-badge">
+        <span class="g-logo"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span></span>
+        <span class="g-score">5.0</span>
+        <span class="g-stars">★★★★★</span>
+        <span class="g-count">+50 reseñas</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card reveal delay-1">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">M</div>
+          <div class="review-info"><strong>María González</strong><span>Valparaíso</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"El Dr. González es increíblemente profesional. Me realizó una implantología dental y quedé muy satisfecha. El ambiente es limpio y el trato excelente."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+      <div class="review-card reveal delay-2">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#EA4335,#F87171)">C</div>
+          <div class="review-info"><strong>Carlos Pérez</strong><span>Valparaíso</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Llegué de urgencia con dolor insoportable a las 11 pm y me atendieron de inmediato. El servicio 24 horas es un salvavidas. Muy agradecido."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+      <div class="review-card reveal delay-3">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#34A853,#4ADE80)">A</div>
+          <div class="review-info"><strong>Ana Morales</strong><span>Viña del Mar</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Me hice el blanqueamiento aquí y los resultados son espectaculares. En una sesión logré el tono que siempre quise. Muy recomendable el Dr. González."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+      <div class="review-card reveal delay-1">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#D97706,#FCD34D)">R</div>
+          <div class="review-info"><strong>Roberto Fuentes</strong><span>Valparaíso</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Vengo hace 3 años a esta clínica. Siempre explica los procedimientos con detalle. Mis prótesis dentales quedaron perfectas y me siento muy cómodo."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+      <div class="review-card reveal delay-2">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">P</div>
+          <div class="review-info"><strong>Patricia Sánchez</strong><span>Quilpué</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Necesitaba una cirugía urgente y me atendieron el mismo día. Profesionalismo de primer nivel. El Dr. González me dio mucha confianza durante todo el proceso."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+      <div class="review-card reveal delay-3">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0891B2,#22D3EE)">J</div>
+          <div class="review-info"><strong>Jorge Soto</strong><span>Valparaíso</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excelente clínica. Me realizaron un implante dental y quedé muy contento. Explicaron cada paso del proceso y el resultado final superó mis expectativas."</p>
+        <div class="review-source"><div class="review-g">G</div><span>Publicado en Google</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="section contact-form-section" id="contacto">
+  <div class="section-inner">
+    <div class="form-grid">
+      <div class="form-info reveal-left">
+        <div class="section-label">Contáctanos</div>
+        <h2 class="section-title">¿En qué podemos <span>ayudarte?</span></h2>
+        <p class="section-body">Cuéntanos lo que necesitas y te respondemos a la brevedad. También puedes contactarnos directamente por teléfono o WhatsApp.</p>
+
+        <div class="emergency-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          <p><strong>Urgencias 24 horas:</strong> llama al +56 32 225 1766 o escríbenos por WhatsApp en cualquier momento del día.</p>
+        </div>
+
+        <div class="contact-quick">
+          <div class="cq-item">
+            <div class="cq-icon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1l-2.2 2.2z"/></svg></div>
+            <div class="cq-text"><strong>Teléfono</strong><a href="tel:+56322251766">+56 32 225 1766</a></div>
+          </div>
+          <div class="cq-item">
+            <div class="cq-icon"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C9.9 9.2 9.3 7.8 9 7.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 7.3 5.8 8 5.8 9.5c0 1.4 1.1 2.9 1.2 3.1.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4 0-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.1 18.9c-1.2 0-2.3-.3-3.3-.8l-3.7 1 1-3.6C5.4 16.4 5 15.2 5 14c0-3.9 3.1-7 7-7s7 3.1 7 7-3.1 6.9-6.9 6.9z"/></svg></div>
+            <div class="cq-text"><strong>WhatsApp</strong><a href="https://api.whatsapp.com/send?phone=56993254088" target="_blank" rel="noopener">+56 9 9325 4088</a></div>
+          </div>
+          <div class="cq-item">
+            <div class="cq-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div class="cq-text"><strong>Email</strong><a href="mailto:contacto@dentistavalparaiso.cl">contacto@dentistavalparaiso.cl</a></div>
+          </div>
+          <div class="cq-item">
+            <div class="cq-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div>
+            <div class="cq-text"><strong>Dirección</strong><p>Blanco 1215, of. 608<br>Valparaíso, Chile</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="form-card">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.cl" required>
+            </div>
+            <div class="form-group">
+              <label for="tipo">¿Qué necesitas?</label>
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Blanqueamiento dental">Blanqueamiento dental</option>
+                <option value="Cirugía dental">Cirugía dental</option>
+                <option value="Urgencia dental">Urgencia dental</option>
+                <option value="Implantología">Implantología</option>
+                <option value="Implante dental">Implante dental</option>
+                <option value="Prótesis dental">Prótesis dental</option>
+                <option value="Consulta general">Consulta general</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos más sobre lo que necesitas o las fechas que te acomodan..."></textarea>
+            </div>
+            <button type="submit" class="btn-form-submit">Enviar consulta</button>
+            <p class="form-notice">Al enviar se abrirá tu cliente de correo con el mensaje listo. También puedes escribirnos directo por WhatsApp.</p>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg>
+            <p>¡Consulta enviada! Te responderemos a la brevedad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="mapa">
+  <div class="map-header">
+    <div class="map-header-inner">
+      <h2>¿Cómo llegar?</h2>
+      <p>Estamos en el corazón de Valparaíso, fácil acceso desde cualquier punto de la ciudad</p>
+      <div class="map-pills">
+        <span class="map-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg>
+          Blanco 1215, oficina 608
+        </span>
+        <span class="map-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 15H11v-6l5.2 3.2.7-1.2-4.4-2.7V7h1v6.7l4.5 2.7-.8 1.3L12.5 17z"/></svg>
+          Urgencias 24 h
+        </span>
+        <span class="map-pill">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1l-2.2 2.2z"/></svg>
+          +56 32 225 1766
+        </span>
+      </div>
+    </div>
+  </div>
+  <iframe
+    class="map-frame"
+    src="https://maps.google.com/maps?q=Blanco+1215,+Valpara%C3%ADso,+Chile&t=&z=16&ie=UTF8&iwloc=&output=embed"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Ubicación Dr. Eduardo González">
+  </iframe>
+  <div class="map-cta-bar">
+    <a href="https://api.whatsapp.com/send?phone=56993254088&text=Hola%20Dr.%20González%2C%20quisiera%20agendar%20una%20cita" class="btn-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C9.9 9.2 9.3 7.8 9 7.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 7.3 5.8 8 5.8 9.5c0 1.4 1.1 2.9 1.2 3.1.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4 0-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.1 18.9c-1.2 0-2.3-.3-3.3-.8l-3.7 1 1-3.6C5.4 16.4 5 15.2 5 14c0-3.9 3.1-7 7-7s7 3.1 7 7-3.1 6.9-6.9 6.9z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <a href="tel:+56322251766" class="btn-call-map">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1l-2.2 2.2z"/></svg>
+      Llamar al +56 32 225 1766
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-icon" style="background:rgba(255,255,255,.15)">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:white"><path d="M12 2c-2.8 0-4.5 1.3-4.5 3.8 0 .9.2 1.7.7 2.4C6.8 8.6 6 9.7 6 11c0 1.7 1.4 3 3.1 3h.2l.3 1.4c-.4.3-.8.8-.8 1.4 0 .9.8 1.6 1.7 1.6.4 0 .8-.2 1-.4.3.9 1.1 1.5 2.1 1.5 1.2 0 2.1-.9 2.1-2.1 0-.6-.2-1.1-.6-1.5l.3-1.4h.2c1.7 0 3.1-1.3 3.1-3 0-1.4-.8-2.5-2-3 .4-.7.7-1.5.7-2.4C17.4 3.3 15.7 2 12.8 2H12z"/></svg>
+      </div>
+      <div>
+        <span class="footer-brand-name">Dr. Eduardo González</span>
+        <span class="footer-brand-sub">Clínica Dental Valparaíso</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#mapa">Ubicación</a>
+      <a href="mailto:contacto@dentistavalparaiso.cl">contacto@dentistavalparaiso.cl</a>
+    </div>
+    <p class="footer-copy">© 2026 Dr. Eduardo González · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script>
+// NAV scroll + hamburger
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const iconMenu = document.getElementById('icon-menu');
+const iconClose = document.getElementById('icon-close');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  iconMenu.style.display = open ? 'none' : 'block';
+  iconClose.style.display = open ? 'block' : 'none';
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    iconMenu.style.display = 'block';
+    iconClose.style.display = 'none';
+  });
+});
+
+// CAROUSEL
+(function() {
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const prev = document.getElementById('carouselPrev');
+  const next = document.getElementById('carouselNext');
+  let current = 0;
+  let timer = null;
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 4500);
+  }
+
+  prev.addEventListener('click', () => { goTo(current - 1); startTimer(); });
+  next.addEventListener('click', () => { goTo(current + 1); startTimer(); });
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => { goTo(+dot.dataset.index); startTimer(); });
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { goTo(diff > 0 ? current + 1 : current - 1); startTimer(); }
+  }, {passive:true});
+
+  startTimer();
+})();
+
+// SCROLL REVEAL
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+// COUNTER ANIMATION
+function animateCount(el, target, duration = 1800) {
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(eased * target);
+    el.textContent = val >= 1000 ? val.toLocaleString('es-CL') : val;
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = target >= 1000 ? target.toLocaleString('es-CL') : target;
+  };
+  requestAnimationFrame(tick);
+}
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCount(e.target, +e.target.dataset.target); countObs.unobserve(e.target); }
+  });
+}, {threshold: 0.5});
+document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+// CONTACT FORM — mailto
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const email = document.getElementById('email').value;
+  const telefono = document.getElementById('telefono').value;
+  const tipo = document.getElementById('tipo').value;
+  const mensaje = document.getElementById('mensaje').value;
+
+  const subject = `Consulta web: ${tipo} — ${nombre}`;
+  const body = [
+    `Nombre: ${nombre}`,
+    `Email: ${email}`,
+    telefono ? `Teléfono: ${telefono}` : '',
+    `Consulta: ${tipo}`,
+    mensaje ? `\nMensaje:\n${mensaje}` : ''
+  ].filter(Boolean).join('\n');
+
+  window.location.href = `mailto:contacto@dentistavalparaiso.cl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  contactForm.style.display = 'none';
+  formSuccess.classList.add('show');
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
